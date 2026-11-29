@@ -340,6 +340,37 @@ a{color:inherit}
   font-size:13px;line-height:1.5;
   color:var(--tertiary);
 }
+
+.tldr{
+  margin-top:8px;
+  margin-bottom:8px;
+}
+.tldr-body{
+  font-size:16px;
+  line-height:1.7;
+  color:var(--secondary);
+}
+.tldr-stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+  margin-top:16px;
+}
+.tldr-stat{
+  display:flex;
+  flex-direction:column;
+}
+.tldr-stat-value{
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:20px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  line-height:1.3;
+}
+.tldr-stat-label{
+  font-size:13px;
+  color:var(--tertiary);
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N3NEMLR7M8"></script>
@@ -373,6 +404,28 @@ a{color:inherit}
     <div class="project-meta">
       <span class="project-pill">Phil</span>
       <span class="project-pill">Product Design</span>
+    </div>
+
+    <div class="tldr">
+      <p class="tldr-body">Redesigned Phil's Scrub &amp; Route workflow from a dense, memory-dependent interface into a guided, component-driven system. Processing time dropped from 5+ minutes to under 1, the team scaled 10x with minimal training, and the structured architecture enabled 70% order automation within two quarters.</p>
+      <div class="tldr-stats">
+        <div class="tldr-stat">
+          <span class="tldr-stat-value">&gt;5 min &rarr; &lt;1 min</span>
+          <span class="tldr-stat-label">Processing time</span>
+        </div>
+        <div class="tldr-stat">
+          <span class="tldr-stat-value">70%</span>
+          <span class="tldr-stat-label">Orders automated</span>
+        </div>
+        <div class="tldr-stat">
+          <span class="tldr-stat-value">12x</span>
+          <span class="tldr-stat-label">Transaction volume</span>
+        </div>
+        <div class="tldr-stat">
+          <span class="tldr-stat-value">10x</span>
+          <span class="tldr-stat-label">Team scale</span>
+        </div>
+      </div>
     </div>
   </div>
 
