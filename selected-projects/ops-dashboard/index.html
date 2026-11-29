@@ -274,22 +274,27 @@ a{color:inherit}
   border-radius:8px;
   border:1px solid var(--border);
 }
-.cs-outcome-overlay{
+.cs-outcome-overlay-wrap{
   position:absolute;
   top:8%;
   right:-8%;
   width:38%;
-  max-height:85%;
-  object-fit:cover;
-  object-position:top;
+  max-height:75%;
+  overflow:hidden;
   border-radius:8px;
   border:1px solid var(--border);
   box-shadow:0 4px 24px rgba(0,0,0,.12);
   z-index:1;
   background:#fff;
 }
+.cs-outcome-overlay{
+  width:100%;
+  display:block;
+  border-radius:0;
+  border:none;
+}
 @media(max-width:680px){
-  .cs-outcome-overlay{
+  .cs-outcome-overlay-wrap{
     right:-4%;
     width:42%;
   }
@@ -445,7 +450,9 @@ a{color:inherit}
       <div class="cs-split">
         <div class="cs-outcome-img">
           <img src="../images/crop-ops-dashboard.png" alt="Redesigned Ops Dashboard showing the guided workflow with patient details, pharmacy details, and step-by-step instructions" loading="lazy">
-          <img class="cs-outcome-overlay" src="../images/ops-workflow-overlay.png" alt="Guided workflow panel showing insurance information, coupon eligibility, and routing steps" loading="lazy">
+          <div class="cs-outcome-overlay-wrap">
+            <img class="cs-outcome-overlay" src="../images/ops-workflow-overlay.png" alt="Guided workflow panel showing insurance information, coupon eligibility, and routing steps" loading="lazy">
+          </div>
         </div>
         <div>
           <div class="cs-eyebrow">How change happened</div>
