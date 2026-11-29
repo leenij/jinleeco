@@ -205,26 +205,82 @@ a{color:inherit}
 }
 .cs-split-text{max-width:520px}
 
-.cs-compare{
-  display:grid;
-  grid-template-columns:596fr 858fr;
-  gap:clamp(16px,3vw,32px);
+.cs-compare-slider{
+  position:relative;
   margin-top:32px;
-}
-@media(max-width:680px){
-  .cs-compare{grid-template-columns:1fr}
-}
-.cs-compare img{
-  width:100%;
   border-radius:8px;
+  overflow:hidden;
   border:1px solid var(--border);
+  cursor:col-resize;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.cs-compare-slider{
+  aspect-ratio:4/5;
+}
+.cs-compare-slider .cs-slider-layer{
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top;
+  z-index:1;
+}
+.cs-compare-slider .cs-slider-before{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:2;
+  clip-path:inset(0 50% 0 0);
+}
+.cs-compare-slider .cs-slider-before img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top;
+}
+.cs-slider-handle{
+  position:absolute;
+  top:0;
+  left:50%;
+  width:3px;
+  height:100%;
+  background:var(--fg);
+  z-index:3;
+  pointer-events:none;
+  transform:translateX(-50%);
+}
+.cs-slider-handle::after{
+  content:'';
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:40px;height:40px;
+  border-radius:50%;
+  background:var(--fg);
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.cs-slider-handle svg{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:1;
+  pointer-events:none;
+}
+.cs-slider-labels{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(16px,3vw,32px);
+  margin-top:16px;
 }
 .cs-compare-label{
   font-family:'Space Grotesk',system-ui,sans-serif;
   font-size:13px;font-weight:600;
   letter-spacing:0.05em;text-transform:uppercase;
   color:var(--tertiary);
-  margin-top:16px;margin-bottom:4px;
+  margin-bottom:4px;
 }
 .cs-compare p{
   font-size:14px;line-height:1.6;
@@ -438,16 +494,25 @@ a{color:inherit}
         <p class="cs-body">I redesigned Scrub and Route around the decisions technicians and pharmacists needed to make. Clear stages, contextual actions and standardized patient, drug and pharmacy information replaced a dense page that depended on recall.</p>
       </div>
     </div>
-    <div class="cs-compare">
+    <div class="cs-compare-slider" id="compareSlider">
+      <img class="cs-slider-layer cs-slider-after" src="../images/crop-ops-after.png" alt="Redesigned Ops Dashboard — guided layout" draggable="false">
+      <div class="cs-slider-before">
+        <img src="../images/crop-ops-before.png" alt="Previous Ops Dashboard interface — dense, unstructured layout" draggable="false">
+      </div>
+      <div class="cs-slider-handle">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 5L3 12L8 19M16 5L21 12L16 19" stroke="var(--bg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="cs-slider-labels">
       <div>
-        <img src="../images/crop-ops-before.png" alt="Previous Ops Dashboard interface — dense, unstructured layout with scattered user info, available CTAs, comments, pharmacy info, and provider drug info sections" loading="lazy">
         <div class="cs-compare-label">Before</div>
-        <p>A dense, unstructured interface forced users to rely on memory, manually search for information, and toggle between screens to complete each order.</p>
+        <p class="cs-compare">A dense, unstructured interface forced users to rely on memory, manually search for information, and toggle between screens to complete each order.</p>
       </div>
       <div>
-        <img src="../images/crop-ops-after.png" alt="Redesigned Ops Dashboard — organized patient details, pharmacy details, workflow steps, and clear instructions in a guided layout" loading="lazy">
         <div class="cs-compare-label">After</div>
-        <p>A guided, component-driven workflow organizes information around the decisions users need to make, reducing cognitive load and speeding up processing.</p>
+        <p class="cs-compare">A guided, component-driven workflow organizes information around the decisions users need to make, reducing cognitive load and speeding up processing.</p>
       </div>
     </div>
   </div>
@@ -554,5 +619,26 @@ a{color:inherit}
   <div class="wrap">&copy; 2026 Jin Lee</div>
 </footer>
 
+<script>
+(function(){
+  var slider=document.getElementById('compareSlider');
+  if(!slider)return;
+  var beforeEl=slider.querySelector('.cs-slider-before');
+  var handle=slider.querySelector('.cs-slider-handle');
+  var active=false;
+  function setPos(x){
+    var rect=slider.getBoundingClientRect();
+    var pct=Math.max(0,Math.min(100,(x-rect.left)/rect.width*100));
+    beforeEl.style.clipPath='inset(0 '+(100-pct)+'% 0 0)';
+    handle.style.left=pct+'%';
+  }
+  slider.addEventListener('mousedown',function(e){active=true;setPos(e.clientX);e.preventDefault()});
+  document.addEventListener('mousemove',function(e){if(active)setPos(e.clientX)});
+  document.addEventListener('mouseup',function(){active=false});
+  slider.addEventListener('touchstart',function(e){active=true;setPos(e.touches[0].clientX);e.preventDefault()},{passive:false});
+  document.addEventListener('touchmove',function(e){if(active)setPos(e.touches[0].clientX)});
+  document.addEventListener('touchend',function(){active=false});
+})();
+</script>
 </body>
 </html>
